@@ -14,7 +14,9 @@ export function SessionCard({ session, booked = false, onPress }: SessionCardPro
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
       <View style={[styles.avatar, { backgroundColor: session.color }]}>
-        <Text style={styles.avatarText}>{session.subject.charAt(0).toUpperCase()}</Text>
+        <Text style={styles.avatarText}>
+          {session.subject.charAt(0).toUpperCase()}
+        </Text>
       </View>
 
       <View style={styles.content}>
