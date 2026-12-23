@@ -1,8 +1,8 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useLayoutEffect } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SESSIONS } from '../data/sessions';
-import { RootStackParamList } from '../navigation/types';
+import { SESSIONS } from '@/data/sessions';
+import { RootStackParamList } from '@/navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SessionDetails'>;
 

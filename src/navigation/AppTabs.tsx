@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { MyBookingsScreen } from '../screens/MyBookingsScreen';
-import { ProfileScreen } from '../screens/ProfileScreen';
-import { SessionsScreen } from '../screens/SessionsScreen';
+import { MyBookingsScreen } from '@/screens/MyBookingsScreen';
+import { ProfileScreen } from '@/screens/ProfileScreen';
+import { SessionsScreen } from '@/screens/SessionsScreen';
 import { TabParamList } from './types';
 
 const Tab = createBottomTabNavigator<TabParamList>();

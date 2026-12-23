@@ -9,11 +9,11 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { FilterChip } from '../components/FilterChip';
-import { SessionCard } from '../components/SessionCard';
-import { SESSIONS } from '../data/sessions';
-import { RootStackParamList } from '../navigation/types';
-import { CategoryFilter, filterSessions } from '../utils/filterSessions';
+import { FilterChip } from '@/components/FilterChip';
+import { SessionCard } from '@/components/SessionCard';
+import { SESSIONS } from '@/data/sessions';
+import { RootStackParamList } from '@/navigation/types';
+import { CategoryFilter, filterSessions } from '@/utils/filterSessions';
 
 const CATEGORIES: CategoryFilter[] = [
   'All',

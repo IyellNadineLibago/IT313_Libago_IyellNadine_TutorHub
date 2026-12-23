@@ -1,7 +1,7 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { BookSessionScreen } from '../screens/BookSessionScreen';
-import { SessionDetailsScreen } from '../screens/SessionDetailsScreen';
+import { BookSessionScreen } from '@/screens/BookSessionScreen';
+import { SessionDetailsScreen } from '@/screens/SessionDetailsScreen';
 import { AppTabs } from './AppTabs';
 import { RootStackParamList } from './types';
 

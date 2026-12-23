@@ -9,10 +9,9 @@ import {
   StyleSheet,
   Text,
 } from 'react-native';
-import { FormField } from '../components/FormField';
-import { SESSIONS } from '../data/sessions';
-import { RootStackParamList } from '../navigation/types';
-
+import { FormField } from '@/components/FormField';
+import { SESSIONS } from '@/data/sessions';
+import { RootStackParamList } from '@/navigation/types';
 type Props = NativeStackScreenProps<RootStackParamList, 'BookSession'>;
 
 export function BookSessionScreen({ route, navigation }: Props) {
