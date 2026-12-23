@@ -1,8 +1,8 @@
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { useState } from 'react';
 import {
   FlatList,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -11,8 +11,9 @@ import {
 } from 'react-native';
 import { FilterChip } from '@/components/FilterChip';
 import { SessionCard } from '@/components/SessionCard';
-import { SESSIONS } from '@/data/sessions';
+import { useSessions } from '@/hooks/useSessions';
 import { RootStackParamList } from '@/navigation/types';
+import { useFilterStore } from '@/store/useFilterStore';
 import { CategoryFilter, filterSessions } from '@/utils/filterSessions';
 
 const CATEGORIES: CategoryFilter[] = [
@@ -28,27 +29,37 @@ type Nav = NativeStackNavigationProp<RootStackParamList>;
 
 export function SessionsScreen() {
   const navigation = useNavigation<Nav>();
-  const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<CategoryFilter>('All');
-  const [refreshing, setRefreshing] = useState(false);
+  const { sessions, loading, refetch } = useSessions();
 
-  const filtered = filterSessions(SESSIONS, query, category);
+  const query = useFilterStore((state) => state.query);
+  const category = useFilterStore((state) => state.category);
+  const setQuery = useFilterStore((state) => state.setQuery);
+  const setCategory = useFilterStore((state) => state.setCategory);
+  const clear = useFilterStore((state) => state.clear);
 
-  const handleRefresh = () => {
-    setRefreshing(true);
-    setTimeout(() => setRefreshing(false), 500);
-  };
+  const filtered = filterSessions(sessions, query, category);
+  const hasActiveFilter = query.trim().length > 0 || category !== 'All';
 
   return (
     <View style={styles.container}>
-      <TextInput
-        value={query}
-        onChangeText={setQuery}
-        placeholder="Search subject or tutor"
-        placeholderTextColor="#9CA3AF"
-        style={styles.searchInput}
-        autoCapitalize="none"
-      />
+      <View style={styles.searchRow}>
+        <TextInput
+          value={query}
+          onChangeText={setQuery}
+          placeholder="Search subject or tutor"
+          placeholderTextColor="#9CA3AF"
+          style={styles.searchInput}
+          autoCapitalize="none"
+        />
+        {hasActiveFilter && (
+          <Pressable
+            onPress={clear}
+            style={({ pressed }) => [styles.clearButton, pressed && styles.pressed]}
+          >
+            <Text style={styles.clearText}>Clear</Text>
+          </Pressable>
+        )}
+      </View>
 
       <ScrollView
         horizontal
@@ -78,8 +89,8 @@ export function SessionsScreen() {
           />
         )}
         contentContainerStyle={styles.listContent}
-        refreshing={refreshing}
-        onRefresh={handleRefresh}
+        refreshing={loading}
+        onRefresh={refetch}
         ListHeaderComponent={
           <Text style={styles.headerText}>
             {filtered.length} {filtered.length === 1 ? 'session' : 'sessions'} this week
@@ -100,7 +111,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 12,
   },
+  searchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
   searchInput: {
+    flex: 1,
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
     borderColor: '#D1D5DB',
@@ -109,6 +126,20 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     fontSize: 15,
     color: '#111827',
+  },
+  clearButton: {
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: 10,
+    backgroundColor: '#E5E7EB',
+  },
+  clearText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#1B1464',
+  },
+  pressed: {
+    opacity: 0.75,
   },
   chipRow: {
     flexGrow: 0,
