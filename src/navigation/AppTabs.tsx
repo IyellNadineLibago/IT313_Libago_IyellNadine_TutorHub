@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { useBookings } from '@/hooks/useBookings';
 import { MyBookingsScreen } from '@/screens/MyBookingsScreen';
 import { ProfileScreen } from '@/screens/ProfileScreen';
 import { SessionsScreen } from '@/screens/SessionsScreen';
@@ -8,6 +9,8 @@ import { TabParamList } from './types';
 const Tab = createBottomTabNavigator<TabParamList>();
 
 export function AppTabs() {
+  const { bookings } = useBookings();
+
   return (
     <Tab.Navigator
       screenOptions={{
@@ -35,6 +38,7 @@ export function AppTabs() {
         options={{
           title: 'My Bookings',
           tabBarLabel: 'Bookings',
+          tabBarBadge: bookings.length > 0 ? bookings.length : undefined,
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="checkmark-circle-outline" size={size} color={color} />
           ),
