@@ -1,25 +1,41 @@
 {
   "expo": {
     "name": "TutorHub",
-    "slug": "TutorHub",
+    "slug": "tutorhub-villanueva",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
+    "splash": {
+      "image": "./assets/assets/TutorHub Graduation Cap Icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1B1464"
     },
     "android": {
+      "package": "com.libago.tutorhub",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/assets/TutorHub Graduation Bookmark Logo.png",
+        "backgroundColor": "#1B1464"
       },
-      "predictiveBackGestureEnabled": false
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "TutorHub uses your photo library to set your profile picture.",
+          "cameraPermission": "TutorHub uses the camera to take your profile picture."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "TutorHub uses your location to verify you are within 200 m of the tutoring room when checking in."
+        }
+      ],
+      "expo-notifications"
+    ]
   }
 }
