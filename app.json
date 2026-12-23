@@ -5,23 +5,29 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "splash": {
-      "image": "./assets/assets/TutorHub Graduation Cap Icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#1B1464"
-    },
     "android": {
       "package": "com.libago.tutorhub",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/assets/TutorHub Graduation Bookmark Logo.png",
+        "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#1B1464"
       },
       "permissions": [
         "android.permission.CAMERA",
-        "android.permission.ACCESS_FINE_LOCATION"
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_COARSE_LOCATION"
       ]
     },
     "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#1B1464"
+        }
+      ],
       [
         "expo-image-picker",
         {
@@ -35,7 +41,13 @@
           "locationWhenInUsePermission": "TutorHub uses your location to verify you are within 200 m of the tutoring room when checking in."
         }
       ],
-      "expo-notifications"
-    ]
+      "expo-notifications",
+      "expo-font"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a30b86fb-9e42-494c-965d-532fff7646b0"
+      }
+    }
   }
 }
