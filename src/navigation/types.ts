@@ -1,3 +1,8 @@
+export type AuthStackParamList = {
+  Login: undefined;
+  Register: undefined;
+};
+
 export type TabParamList = {
   Sessions: undefined;
   MyBookings: undefined;
