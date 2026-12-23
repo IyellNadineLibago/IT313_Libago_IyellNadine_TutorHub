@@ -1,14 +1,16 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useLayoutEffect } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SESSIONS } from '@/data/sessions';
+import { useSessions } from '@/hooks/useSessions';
 import { RootStackParamList } from '@/navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SessionDetails'>;
 
 export function SessionDetailsScreen({ route, navigation }: Props) {
+  const { sessions } = useSessions();
+  const session = sessions.find((item) => item.id === sessionId);
   const { sessionId } = route.params;
-  const session = SESSIONS.find((item) => item.id === sessionId);
+
 
   useLayoutEffect(() => {
     if (session) {

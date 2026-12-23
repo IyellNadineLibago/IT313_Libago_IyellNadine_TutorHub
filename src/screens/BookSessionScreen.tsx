@@ -10,13 +10,15 @@ import {
   Text,
 } from 'react-native';
 import { FormField } from '@/components/FormField';
-import { SESSIONS } from '@/data/sessions';
+import { useSessions } from '@/hooks/useSessions';
 import { RootStackParamList } from '@/navigation/types';
 type Props = NativeStackScreenProps<RootStackParamList, 'BookSession'>;
 
 export function BookSessionScreen({ route, navigation }: Props) {
+  const { sessions } = useSessions();
+const session = sessions.find((item) => item.id === sessionId);
   const { sessionId } = route.params;
-  const session = SESSIONS.find((item) => item.id === sessionId);
+  
 
   const [studentId, setStudentId] = useState('');
   const [topic, setTopic] = useState('');
