@@ -1,28 +1,20 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { fetchSessions } from '@/services/sessionsApi';
-import { TutorSession } from '@/types/tutoring';
+
+export const SESSIONS_QUERY_KEY = ['sessions'] as const;
 
 export function useSessions() {
-  const [sessions, setSessions] = useState<TutorSession[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const query = useQuery({
+    queryKey: SESSIONS_QUERY_KEY,
+    queryFn: fetchSessions,
+    staleTime: 1000 * 60 * 5,
+  });
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const data = await fetchSessions();
-      setSessions(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load sessions.');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  return { sessions, loading, error, refetch: load };
+  return {
+    sessions: query.data ?? [],
+    loading: query.isLoading,
+    refreshing: query.isRefetching,
+    error: query.error instanceof Error ? query.error.message : null,
+    refetch: query.refetch,
+  };
 }

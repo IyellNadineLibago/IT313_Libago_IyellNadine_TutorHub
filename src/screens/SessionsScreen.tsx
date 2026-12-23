@@ -15,6 +15,7 @@ import { useSessions } from '@/hooks/useSessions';
 import { RootStackParamList } from '@/navigation/types';
 import { useFilterStore } from '@/store/useFilterStore';
 import { CategoryFilter, filterSessions } from '@/utils/filterSessions';
+import { StatusView } from '@/components/StatusView';
 
 const CATEGORIES: CategoryFilter[] = [
   'All',
@@ -29,7 +30,7 @@ type Nav = NativeStackNavigationProp<RootStackParamList>;
 
 export function SessionsScreen() {
   const navigation = useNavigation<Nav>();
-  const { sessions, loading, refetch } = useSessions();
+  const { sessions, loading, refreshing, error, refetch } = useSessions();
 
   const query = useFilterStore((state) => state.query);
   const category = useFilterStore((state) => state.category);
@@ -39,6 +40,14 @@ export function SessionsScreen() {
 
   const filtered = filterSessions(sessions, query, category);
   const hasActiveFilter = query.trim().length > 0 || category !== 'All';
+
+  if (loading && sessions.length === 0) {
+    return <StatusView loading />;
+  }
+
+  if (error && sessions.length === 0) {
+    return <StatusView error={error} onRetry={refetch} />;
+  }
 
   return (
     <View style={styles.container}>
@@ -89,7 +98,7 @@ export function SessionsScreen() {
           />
         )}
         contentContainerStyle={styles.listContent}
-        refreshing={loading}
+        refreshing={refreshing}
         onRefresh={refetch}
         ListHeaderComponent={
           <Text style={styles.headerText}>
